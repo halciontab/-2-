@@ -8,7 +8,8 @@ UCI SkillCraft1 리플레이 행동 통계로 관측 리그를 초급(1–3), �
 
 노트북은 함수 불러오기, 데이터 불러오기, 데이터 전처리, 결측치·이상치 처리, 모델 학습, 앙상블, 교차검증, 결과 순으로 구성된다. 입력은 [`train.csv`](data/processed/train.csv), [`test.csv`](data/processed/test.csv), [`submission.csv`](data/processed/submission.csv)다.
 
-동결 Random Forest의 예측은 `outputs/submission.csv`, Soft Voting의 예측은 `outputs/submission_voting.csv`에 저장된다. 확장 CatBoost는 행동 파생변수와 나이·플레이 시간 정보를 사용해 `outputs/submission_improved.csv`를 생성한다.
+동결 Random Forest의 예측은 `outputs/submission.csv`, Soft Voting의 예측은 `outputs/submission_voting.csv`에 저장된다. 
+확장 CatBoost는 행동 파생변수와 나이·플레이 시간 정보를 사용해 `outputs/submission_improved.csv`를 생성한다.
 
 평가 지표는 MAE다. 학습 5-fold의 MAE는 `outputs/notebook_cv_mae.csv`에 저장된다. 홀드아웃은 예측을 먼저 저장한 뒤 `GameID`로 실제 그룹과 예측을 맞춰 `outputs/holdout_mae.csv`에 기록한다. 평가에는 `test_labels.csv` 또는 저장소의 원본 CSV를 사용한다. 그룹 0·1·2 사이의 평균 절대 오차이므로 값이 작을수록 좋다.
 
