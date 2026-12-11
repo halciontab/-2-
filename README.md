@@ -1,4 +1,4 @@
-# 스타크래프트 2 플레이어의 행동 패턴 분석 및 숙련도 예측
+# 스타크래프트 2 플레이어의 행동 패턴 분석 및 리그 예측
 
 *Player Skill Prediction from Behavioral Patterns in StarCraft II*
 
