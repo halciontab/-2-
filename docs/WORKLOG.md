@@ -64,3 +64,5 @@
 - 사용자가 제공한 `halciontab/-2-`의 공개 접근과 `main` 쓰기 권한을 조회했다. 처음 조회했을 때 저장소는 비어 있었다. 사용자 승인을 받은 뒤에 게시를 시작했다.
 - Windows Git의 공백 검사는 배포 CSV의 CRLF를 후행 공백으로 해석했다. `git -c core.whitespace=cr-at-eol diff --cached --check`로 실제 공백을 검사하고 CSV의 원본 바이트를 보존했다.
 - 로컬 `git push -u origin main`은 등록된 Git CLI 자격 증명이 없어 인증 단계에서 종료됐다. 연결된 GitHub 쓰기 권한으로 같은 파일을 게시한다.
+- GitHub의 `main`에 62개 파일을 게시했다. 로컬과 원격 Git 트리 해시가 일치했다. 공개 GitHub 화면의 제출 파일 목록을 확인했고, 자격 증명 없이 새 폴더에 `git -c credential.helper= clone --depth 1`로 복제한 뒤 원본, 분할 manifest, 노트북, PPTX와 결과 JSON을 대조했다. 복제본의 `python -m pytest -q`도 8개 통과(3.53초)했다.
+- GitHub 원격 노트북과 커밋의 바이트가 일치했다. Colab 열기 링크는 HTTP 200과 노트북 이름이 들어 있는 Colab 화면 응답을 확인했다. 실제 Google Colab CPU 세션에서의 분석 실행은 발표자 확인이 남았다. [공개 제출 저장소](https://github.com/halciontab/-2-) · [Colab 열기](https://colab.research.google.com/github/halciontab/-2-/blob/main/notebooks/StarCraft2_Skill_Prediction.ipynb)
