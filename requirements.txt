@@ -1,0 +1,8 @@
+# Windows Python 3.11 ? Colab ?? Linux Python 3.13? CPU ???
+numpy==2.2.4
+pandas==2.2.3
+scipy==1.15.2
+matplotlib==3.10.1
+seaborn==0.13.2
+scikit-learn==1.6.1
+catboost==1.2.8

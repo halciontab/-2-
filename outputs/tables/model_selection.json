@@ -1,0 +1,63 @@
+{
+  "seed": 42,
+  "metric": "macro_f1",
+  "cv_folds": 5,
+  "std_ddof": 1,
+  "train_sha256": "f8da38647347e6468e5fb42bf071413a8f1a6d68e95e1f4976f6ec27761bd201",
+  "manifest_sha256": "466f9ffe555cf83cadb61eb4ee5133cac2de0250436adf5d9ed0beec2a40299c",
+  "eligible_feature_sets": [
+    "B",
+    "C"
+  ],
+  "final": {
+    "run_id": "RandomForest_B",
+    "stage": "baseline",
+    "model": "RandomForest",
+    "feature_set": "B",
+    "params": {
+      "n_estimators": 200,
+      "random_state": 42,
+      "n_jobs": 2
+    },
+    "n_features": 15,
+    "mean_macro_f1": 0.6463864139172906,
+    "std_macro_f1": 0.0235761375496622,
+    "fit_seconds": 3.772488600001452,
+    "fold_0_macro_f1": 0.605371703702431,
+    "fold_1_macro_f1": 0.6488084033590313,
+    "fold_2_macro_f1": 0.6558747295589401,
+    "fold_3_macro_f1": 0.6576444377209026,
+    "fold_4_macro_f1": 0.6642327952451478
+  },
+  "apm_only": {
+    "run_id": "CatBoost_A",
+    "stage": "feature",
+    "model": "CatBoost",
+    "feature_set": "A",
+    "params": {
+      "iterations": 300,
+      "depth": 4,
+      "learning_rate": 0.1,
+      "random_seed": 42,
+      "thread_count": 2,
+      "verbose": false,
+      "allow_writing_files": false,
+      "nan_mode": "Min"
+    },
+    "n_features": 1,
+    "mean_macro_f1": 0.5770706082861328,
+    "std_macro_f1": 0.01455204165725888,
+    "fit_seconds": 1.5468960999969568,
+    "fold_0_macro_f1": 0.5681693803157636,
+    "fold_1_macro_f1": 0.5666662597541384,
+    "fold_2_macro_f1": 0.5676534942724505,
+    "fold_3_macro_f1": 0.5825328854402553,
+    "fold_4_macro_f1": 0.6003310216480564
+  },
+  "final_tie_tolerance": 0.001,
+  "tuning_base_run": "RandomForest_B",
+  "balance_base_run": "RandomForest_B",
+  "training_max_to_min_group_ratio": 2.462857142857143,
+  "balance_ratio_threshold": 1.5,
+  "cv_wall_seconds": 34.96459929999946
+}
