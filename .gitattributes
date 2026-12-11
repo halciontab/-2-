@@ -1,2 +1,3 @@
 # Preserve the UCI source CSV byte for byte.
 data/raw/SkillCraft1_Dataset.csv -text
+data/processed/*.csv -text

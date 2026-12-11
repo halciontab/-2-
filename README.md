@@ -6,23 +6,23 @@ UCI SkillCraft1 리플레이 행동 통계로 관측 리그를 초급(1–3), �
 
 ## Colab에서 실행
 
-노트북은 12개 단계의 Kaggle 실습 형식이다. 고정 fold에서 ExtraTrees, Grid Search, Soft Voting을 비교한다. 확장 CV 결과는 `outputs/tables/kaggle_cv_results.csv`에 저장한다. 기존 공개 홀드아웃과 `outputs/submission.csv`는 동결된 Random Forest를 재현한다.
+노트북은 저장소에 포함된 [`train.csv`](data/processed/train.csv), [`test.csv`](data/processed/test.csv), [`submission.csv`](data/processed/submission.csv)를 직접 읽는다. `data/processed/submission.csv`는 입력 양식이고, 동결된 Random Forest의 예측은 `outputs/submission.csv`에 저장한다.
 
-1. [Colab에서 노트북 열기](https://colab.research.google.com/github/halciontab/-2-/blob/main/notebooks/StarCraft2_Skill_Prediction.ipynb)를 선택하고 CPU 런타임에 연결한다.
-2. 첫 실행 전에 노트북 상단에 코드 셀을 추가하고 아래 두 줄을 실행한다. 프로젝트를 이미 복제한 세션에서는 `%cd`만 실행한다.
+1. [Colab에서 노트북 열기](https://colab.research.google.com/github/halciontab/-2-/blob/main/notebooks/StarCraft2_Skill_Prediction.ipynb)를 선택한다. 파일로 열려면 [실행 노트북](notebooks/StarCraft2_Skill_Prediction.ipynb)을 내려받고 Colab의 **파일 → 노트 업로드**를 사용한다.
+2. **런타임 → 런타임 유형 변경**에서 하드웨어 가속기를 **CPU**로 선택한다. Colab의 런타임 구성이 바뀌는 경우 [런타임 버전 안내](https://research.google.com/colaboratory/runtime-version-faq.html)를 참고한다.
+3. 새 Colab 세션에서 노트북 위에 코드 셀을 추가하고 아래를 먼저 실행한다. 같은 세션에서 이미 복제했다면 `%cd`와 설치 줄만 실행한다.
 
    ```python
    !git clone https://github.com/halciontab/-2-.git /content/StarCraft2-Skill-Prediction
    %cd /content/StarCraft2-Skill-Prediction
+   %pip install -q -r requirements.txt
    ```
 
-3. **런타임 → 모두 실행**을 선택한다. 노트북에서 의존성을 설치하고 분석을 실행한다. Colab에서 재시작을 요청하면 **세션 다시 시작 및 모두 실행**을 선택한다.
-
-[노트북 파일](notebooks/StarCraft2_Skill_Prediction.ipynb)을 직접 업로드해도 된다. GitHub 복제 없이 실행할 경우 `src/`, `data/`, `requirements.txt`를 담은 ZIP을 준비해 노트북 첫 셀에 업로드한다.
+4. 노트북의 예측 코드 셀을 실행하고 `outputs/submission.csv`를 확인한다. Colab이 커널 재시작을 요청하면 재시작 후 프로젝트 폴더로 다시 이동한다.
 
 ## 로컬 CPU 실행
 
-복제한 프로젝트 루트에서 다음 명령을 차례로 실행한다.
+프로젝트 루트에서 의존성을 설치한 뒤 노트북을 실행하면 예측 파일이 생성된다. 원본부터 전체 실험을 재현하려면 다음 명령을 실행한다.
 
 ```bash
 python -m pip install -r requirements.txt
