@@ -64,8 +64,8 @@ def validate_submission(submission, sample):
     _check_groups(submission[TARGET], "submission.csv", require_all=False)
 
 
-def _load_freeze(processed, tables):
-    freeze = json.loads((tables / "model_selection.json").read_text(encoding="utf-8"))
+def _load_freeze(processed, tables, freeze_name="model_selection.json"):
+    freeze = json.loads((tables / freeze_name).read_text(encoding="utf-8"))
     if freeze["seed"] != SEED:
         raise ValueError("동결 실험과 데이터 시드가 다릅니다.")
     for filename, key in (("train.csv", "train_sha256"), ("split_manifest.csv", "manifest_sha256")):
@@ -211,7 +211,7 @@ def _error_analysis(root, scored, test, tables):
     }
 
 
-def run_evaluation(root):
+def run_evaluation(root, *, fitted=None, freeze_name="model_selection.json"):
     """동결 확인과 전체 train 재학습이 끝나면 테스트 레이블을 읽는다."""
     started = perf_counter()
     root = Path(root)
@@ -219,7 +219,7 @@ def run_evaluation(root):
     outputs = root / "outputs"
     tables = outputs / "tables"
     figures = outputs / "figures"
-    freeze = _load_freeze(processed, tables)
+    freeze = _load_freeze(processed, tables, freeze_name)
     train = pd.read_csv(processed / "train.csv", float_precision="round_trip")
     test = pd.read_csv(processed / "test.csv", float_precision="round_trip")
     sample = pd.read_csv(processed / "sample_submission.csv")
@@ -237,19 +237,21 @@ def run_evaluation(root):
     if "LeagueIndex" in train or list(train.drop(columns=TARGET).columns) != list(test.columns):
         raise ValueError("train/test 입력 열 구성이 다르거나 원본 타깃이 포함되어 있습니다.")
 
-    models = {}
-    predictions = {}
-    fits = {}
+    if fitted is None:
+        models, predictions, fits = {}, {}, {}
+        for role in ("final", "apm_only"):
+            spec = freeze[role]
+            model = build_model(spec["model"], spec["params"])
+            features = make_features(train, spec["feature_set"])
+            fit_started = perf_counter()
+            with threadpool_limits(limits=2):
+                model.fit(features, train[TARGET])
+            fits[role] = perf_counter() - fit_started
+            models[role] = model
+            predictions[role] = test[[ID]].assign(**{TARGET: _predict(model, spec, test)})
+    else:
+        models, predictions, fits = fitted
     for role in ("final", "apm_only"):
-        spec = freeze[role]
-        model = build_model(spec["model"], spec["params"])
-        features = make_features(train, spec["feature_set"])
-        fit_started = perf_counter()
-        with threadpool_limits(limits=2):
-            model.fit(features, train[TARGET])
-        fits[role] = perf_counter() - fit_started
-        models[role] = model
-        predictions[role] = test[[ID]].assign(**{TARGET: _predict(model, spec, test)})
         validate_submission(predictions[role], sample)
 
     labels = pd.read_csv(processed / "test_labels.csv")

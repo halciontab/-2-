@@ -6,6 +6,8 @@ UCI SkillCraft1 리플레이 행동 통계로 관측 리그를 초급(1–3), �
 
 ## Colab에서 실행
 
+노트북은 12개 단계의 Kaggle 실습 형식이다. 고정 fold에서 ExtraTrees, Grid Search, Soft Voting을 비교한다. 확장 CV 결과는 `outputs/tables/kaggle_cv_results.csv`에 저장한다. 기존 공개 홀드아웃과 `outputs/submission.csv`는 동결된 Random Forest를 재현한다.
+
 1. [Colab에서 노트북 열기](https://colab.research.google.com/github/halciontab/-2-/blob/main/notebooks/StarCraft2_Skill_Prediction.ipynb)를 선택하고 CPU 런타임에 연결한다.
 2. 첫 실행 전에 노트북 상단에 코드 셀을 추가하고 아래 두 줄을 실행한다. 프로젝트를 이미 복제한 세션에서는 `%cd`만 실행한다.
 
