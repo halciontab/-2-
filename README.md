@@ -6,7 +6,9 @@ UCI SkillCraft1 리플레이 행동 통계로 관측 리그를 초급(1–3), �
 
 ## Colab에서 실행
 
-노트북은 저장소에 포함된 [`train.csv`](data/processed/train.csv), [`test.csv`](data/processed/test.csv), [`submission.csv`](data/processed/submission.csv)를 직접 읽는다. `data/processed/submission.csv`는 입력 양식이고, 동결된 Random Forest의 예측은 `outputs/submission.csv`에 저장한다.
+노트북은 함수 불러오기, 데이터 불러오기, 데이터 전처리, 결측치·이상치 처리, 모델 학습, 앙상블, 교차검증, 결과 순으로 구성된다. 입력은 [`train.csv`](data/processed/train.csv), [`test.csv`](data/processed/test.csv), [`submission.csv`](data/processed/submission.csv)다.
+
+동결 Random Forest의 예측은 `outputs/submission.csv`, Soft Voting의 예측은 `outputs/submission_voting.csv`, 교차검증 요약은 `outputs/notebook_cv_results.csv`에 저장된다.
 
 1. [Colab에서 노트북 열기](https://colab.research.google.com/github/halciontab/-2-/blob/main/notebooks/StarCraft2_Skill_Prediction.ipynb)를 선택한다. 파일로 열려면 [실행 노트북](notebooks/StarCraft2_Skill_Prediction.ipynb)을 내려받고 Colab의 **파일 → 노트 업로드**를 사용한다.
 2. **런타임 → 런타임 유형 변경**에서 하드웨어 가속기를 **CPU**로 선택한다. Colab의 런타임 구성이 바뀌는 경우 [런타임 버전 안내](https://research.google.com/colaboratory/runtime-version-faq.html)를 참고한다.
@@ -18,7 +20,7 @@ UCI SkillCraft1 리플레이 행동 통계로 관측 리그를 초급(1–3), �
    %pip install -q -r requirements.txt
    ```
 
-4. 노트북의 예측 코드 셀을 실행하고 `outputs/submission.csv`를 확인한다. Colab이 커널 재시작을 요청하면 재시작 후 프로젝트 폴더로 다시 이동한다.
+4. 노트북의 8개 셀을 위에서부터 실행하고 `outputs/`에서 제출 파일과 교차검증 결과를 확인한다. Colab이 커널 재시작을 요청하면 재시작 후 프로젝트 폴더로 다시 이동한다.
 
 ## 로컬 CPU 실행
 
