@@ -36,4 +36,5 @@ python -m src.evaluate
 
 Blair, M., Thompson, J., Henrey, A., & Chen, B. (2013). *SkillCraft1 Master Table Dataset* [Dataset]. UCI Machine Learning Repository. [DOI 10.24432/C5161N](https://doi.org/10.24432/C5161N) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-[원본 CSV](data/raw/SkillCraft1_Dataset.csv)는 UCI ZIP에서 추출한 상태로 보존했다. SHA256은 `9201edfe8fa842a9a5a53ed2952a2d630cb42b2e7dca6ce982e99455f82abc8b`이다. [UCI 자료 페이지](https://archive.ics.uci.edu/dataset/272/skillcraft1+master+table+dataset)
+[원본 CSV](data/raw/SkillCraft1_Dataset.csv)는 UCI ZIP에서 추출한 상태로 보존했다.
+[UCI 자료 페이지](https://archive.ics.uci.edu/dataset/272/skillcraft1+master+table+dataset)
