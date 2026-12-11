@@ -1,6 +1,0 @@
-,APM,APM,APM,APM,ActionLatency,ActionLatency,ActionLatency,ActionLatency,GapBetweenPACs,GapBetweenPACs,GapBetweenPACs,GapBetweenPACs,NumberOfPACs,NumberOfPACs,NumberOfPACs,NumberOfPACs,TotalMapExplored,TotalMapExplored,TotalMapExplored,TotalMapExplored
-,count,median,min,max,count,median,min,max,count,median,min,max,count,median,min,max,count,median,min,max
-Group,,,,,,,,,,,,,,,,,,,,
-Beginner,853,75.9876,22.0596,226.6554,853,77.0709,37.8532,176.3721,853,48.4706,6.6667,237.1429,853,0.0027057639,0.0008468052,0.0054641392,853,20.0,5.0,52.0
-Intermediate,1293,113.3142,38.028,372.6426,1293,58.7005,30.7593,129.8462,1293,35.961,10.8571,94.1481,1293,0.0035146811,0.0012603347,0.0062057138,1293,22.0,5.0,53.0
-Advanced,525,155.502,65.373,350.4114,525,47.9409,24.6326,88.3226,525,28.5209,10.2857,71.5,525,0.0040906295,0.0014043766,0.0079706424,525,24.0,8.0,56.0
